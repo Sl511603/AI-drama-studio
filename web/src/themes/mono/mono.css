@@ -1,0 +1,107 @@
+/* 纯黑白皮肤：把仍在用彩色语义的少量令牌压成灰阶。
+   皮肤自身由 skin.ts 写入行内变量（画布、表面、文字、图标、状态色），
+   这里只处理皮肤变量覆盖不到的节点类型色带与画布网格高亮。 */
+
+:root[data-skin="mono"] {
+    /* 节点类型色带：图片最亮、技能最暗，仅用亮度区分类型。 */
+    --palette-node-image: #d4d4d4;
+    --palette-node-video: #bfbfbf;
+    --palette-node-text: #ababab;
+    --palette-node-audio: #979797;
+    --palette-node-config: #838383;
+    --palette-node-script: #707070;
+    --palette-node-drawing: #5e5e5e;
+    --palette-node-frame: #4d4d4d;
+    --palette-node-character: #3d3d3d;
+    --palette-node-skill: #2e2e2e;
+}
+
+:root[data-skin="mono"].dark {
+    /* 深色下翻转亮度：色带必须比纯黑画布亮才看得见。 */
+    --palette-node-image: #4d4d4d;
+    --palette-node-video: #5e5e5e;
+    --palette-node-text: #707070;
+    --palette-node-audio: #838383;
+    --palette-node-config: #979797;
+    --palette-node-script: #ababab;
+    --palette-node-drawing: #bfbfbf;
+    --palette-node-frame: #cfcfcf;
+    --palette-node-character: #dedede;
+    --palette-node-skill: #ededed;
+}
+
+/* ---------- 装饰性彩色：统一压成灰阶 ---------- */
+
+/* 创作首页顶部的极光光斑：蓝紫青粉四团改成同一组灰阶。 */
+:root[data-skin="mono"] .creation-aurora-orb.is-1,
+:root[data-skin="mono"].dark .creation-aurora-orb.is-1 {
+    background: radial-gradient(circle, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04) 60%, transparent 78%);
+}
+:root[data-skin="mono"] .creation-aurora-orb.is-2,
+:root[data-skin="mono"].dark .creation-aurora-orb.is-2 {
+    background: radial-gradient(circle, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03) 60%, transparent 78%);
+}
+:root[data-skin="mono"] .creation-aurora-orb.is-3,
+:root[data-skin="mono"].dark .creation-aurora-orb.is-3 {
+    background: radial-gradient(circle, rgb(255 255 255 / 0.08), transparent 74%);
+}
+:root[data-skin="mono"] .creation-aurora-orb.is-4,
+:root[data-skin="mono"].dark .creation-aurora-orb.is-4 {
+    background: radial-gradient(circle, rgb(255 255 255 / 0.06), transparent 74%);
+}
+:root[data-skin="mono"]:not(.dark) .creation-aurora-orb.is-1 {
+    background: radial-gradient(circle, rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.03) 62%, transparent 78%);
+}
+:root[data-skin="mono"]:not(.dark) .creation-aurora-orb.is-2 {
+    background: radial-gradient(circle, rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.02) 62%, transparent 78%);
+}
+:root[data-skin="mono"]:not(.dark) .creation-aurora-orb.is-3 {
+    background: radial-gradient(circle, rgb(0 0 0 / 0.06), transparent 74%);
+}
+:root[data-skin="mono"]:not(.dark) .creation-aurora-orb.is-4 {
+    background: radial-gradient(circle, rgb(0 0 0 / 0.045), transparent 74%);
+}
+
+/* 磨砂层与模式药丸不再给彩色饱和度。 */
+:root[data-skin="mono"] .creation-aurora-frost {
+    backdrop-filter: blur(48px) saturate(0);
+    -webkit-backdrop-filter: blur(48px) saturate(0);
+}
+:root[data-skin="mono"] .creation-mode-pill-indicator {
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.16) 0%, rgb(255 255 255 / 0.08) 100%);
+}
+:root[data-skin="mono"]:not(.dark) .creation-mode-pill-indicator {
+    background: linear-gradient(135deg, rgb(0 0 0 / 0.1) 0%, rgb(0 0 0 / 0.05) 100%);
+}
+
+/* 首页推荐位封面是彩色概念图，属于装饰，不参与内容判断。 */
+:root[data-skin="mono"] .creation-bento-spotlight-bg {
+    filter: grayscale(1) contrast(1.04);
+}
+
+/* ---------- 助手形象：默认形象本身是彩色插画，黑白皮肤下统一去色 ---------- */
+/* Live2D / 动画形象画在 canvas 上，必须对整个入口容器去色，只过滤 poster 无效。 */
+:root[data-skin="mono"] .canvas-agent-launcher,
+:root[data-skin="mono"] .canvas-agent-launcher canvas,
+:root[data-skin="mono"] .canvas-agent-launcher-poster,
+:root[data-skin="mono"] .canvas-agent-launcher img,
+:root[data-skin="mono"] .canvas-agent-launcher video {
+    filter: grayscale(1) contrast(1.06);
+}
+
+/* 流光球：换成黑白球体，去掉品牌紫。 */
+:root[data-skin="mono"] .fluid-orb {
+    --fluid-orb-color: #ffffff;
+    border-color: rgb(255 255 255 / 0.22);
+    box-shadow:
+        0 14px 32px rgb(255 255 255 / 0.12),
+        inset 0 1px 1px rgb(255 255 255 / 0.6);
+}
+:root[data-skin="mono"]:not(.dark) .fluid-orb {
+    --fluid-orb-color: #171717;
+    border-color: rgb(0 0 0 / 0.18);
+    box-shadow:
+        0 14px 32px rgb(0 0 0 / 0.18),
+        inset 0 1px 1px rgb(255 255 255 / 0.42);
+}
+

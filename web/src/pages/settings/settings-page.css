@@ -1,0 +1,74 @@
+/* 设置导航分组：桌面端按「账户与通用 / 创作 / 渠道与存储 / 帮助与反馈」分组，窄屏仍是一行横向滚动。 */
+@media (min-width: 768px) {
+    .settings-nav-group + .settings-nav-group {
+        margin-top: var(--space-3);
+    }
+}
+
+.settings-nav-group-label {
+    margin: var(--space-2) var(--space-4) var(--space-1);
+    color: var(--user-ink-soft, color-mix(in srgb, var(--foreground) 52%, transparent));
+    font-size: var(--fs-label);
+    font-weight: 500;
+    letter-spacing: var(--ls-caps, 0.04em);
+}
+
+/* 分类超过一屏时导航要能自己滚：原来 nav 高度由内容撑开（11 项 ≈ 725px），
+   超出卡片后直接被卡片的 overflow: hidden 裁掉，最后两组分类点不到。
+   这里只补滚动条的视觉，滚动行为由组件上的 overflow 工具类负责。
+   注意：一旦同时写 scrollbar-width / scrollbar-color，Chromium 会忽略下面的
+   ::-webkit-scrollbar 规则并退回带箭头的系统滚动条，所以这里只用 webkit 伪元素。 */
+/* 设置页跑在 .app-spatial-workspace 里，全局把 .app-workspace-scroll 的轨道整个藏掉了
+   （那段注释是「避免形成额外竖向分割」）。表单页反而需要轨道当「还有内容」的提示，
+   否则用户看到的是内容被硬切在卡片边缘。这里用更高优先级把标准属性改回 auto，
+   再让 webkit 规则接管外观——两者缺一，Chromium 都会忽略下面的自定义样式。 */
+.app-user-workspace .settings-page .settings-scroll-area {
+    scrollbar-width: auto;
+}
+
+.app-user-workspace .settings-page .settings-scroll-area::-webkit-scrollbar {
+    display: block;
+    width: 10px;
+    height: 10px;
+}
+
+.settings-page .settings-scroll-area::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Windows 上不写这条会画出上下箭头按钮，和「细滚动条」的观感不搭。 */
+.settings-page .settings-scroll-area::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.settings-page .settings-scroll-area::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+.settings-page .settings-scroll-area::-webkit-scrollbar-thumb {
+    /* 3px 透明边框把可见宽度收到 4px：滚动条可点，但不压内容也不抢视线。 */
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+    background-color: color-mix(in srgb, var(--user-ink) 16%, transparent);
+}
+
+.settings-page .settings-scroll-area:hover::-webkit-scrollbar-thumb {
+    background-color: color-mix(in srgb, var(--user-ink) 32%, transparent);
+}
+
+@media (min-width: 768px) {
+    /* 桌面端导航是纵向列表，留出底部呼吸位，滚到最后一项时不会贴住卡片圆角。 */
+    .settings-page .settings-nav-panel > nav {
+        padding-bottom: 14px;
+    }
+}
+
+/* 设置页是纯表单页，右下角悬浮的小影会正好盖住输入框右端（密码框的显示/隐藏按钮就在这里）。
+   只在设置页隐藏它；若希望保留助手入口，删掉这一条即可。 */
+body:has(.settings-page) .canvas-agent-launcher,
+body:has(.settings-page) .canvas-agent-launcher-toggle {
+    display: none !important;
+}
